@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111022">
+<meta name="description" content="One tiny challenge. One minute. A brighter day.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>SPARK — 60 Second Challenge</title>
+<style>
+:root{--bg:#100f20;--panel:#1b1930;--panel2:#24213d;--text:#f7f5ff;--muted:#aaa6c5;--purple:#9b7bff;--pink:#ff7bb8;--gold:#ffc96b;--green:#75e0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#34245a 0%,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 18px 42px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:19px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:21px;box-shadow:0 7px 24px #9b7bff55}.pill{border:1px solid #ffffff20;background:#ffffff0b;color:var(--muted);border-radius:30px;padding:8px 12px;font-size:12px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.03;letter-spacing:-1.8px;margin:8px 0 10px}.grad{background:linear-gradient(90deg,#c4b3ff,#ff9ac9);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 23px}
+.hero{background:linear-gradient(145deg,#292247,#1b1930 72%);border:1px solid #ffffff16;border-radius:26px;padding:23px;position:relative;overflow:hidden;box-shadow:0 18px 50px #0003}.hero:after{content:"✦";position:absolute;right:20px;top:10px;font-size:100px;color:#ffffff08}.eyebrow{color:#c8baff;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.challenge-title{font-size:27px;font-weight:850;margin:12px 0 8px;letter-spacing:-.7px}.desc{color:#c3bfd8;line-height:1.55;font-size:14px;max-width:520px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tag{font-size:11px;padding:7px 10px;border-radius:30px;background:#ffffff12;color:#e1dcf5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:inherit;border:0;cursor:pointer}.primary{background:linear-gradient(100deg,var(--purple),#bd7cff);color:white;font-weight:800;border-radius:14px;padding:14px 19px;box-shadow:0 8px 25px #9b7bff3b}.secondary{background:#ffffff10;border:1px solid #ffffff1b;color:#f4efff;border-radius:14px;padding:13px 16px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 26px}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:17px;padding:14px}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h2{font-size:17px;margin:0}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:var(--panel);border:1px solid #ffffff12;border-radius:17px;padding:15px;min-height:112px}.emoji{font-size:22px}.tile b{display:block;margin:9px 0 4px;font-size:14px}.tile span{font-size:11px;color:var(--muted)}
+.timerbox{display:none;background:#201d38;border:1px solid #ffffff20;border-radius:22px;padding:22px;text-align:center;margin-top:14px}.timer{font-size:54px;font-weight:900;letter-spacing:-2px;margin:12px}.timer-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.progress{height:7px;background:#ffffff17;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .3s}
+.footer{color:#77738e;font-size:11px;text-align:center;margin-top:30px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#080713dd;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(440px,100%);background:#211e38;border:1px solid #ffffff22;border-radius:22px;padding:22px}.dialog h3{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5}.dialog input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff25;background:#121022;color:white;margin:10px 0}
+@media(max-width:480px){.wrap{padding:18px 15px 35px}.hero{padding:19px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}.grid{gap:8px}.tile{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div> SPARK</div>
+    <button class="pill" id="installBtn" hidden>＋ Install app</button>
+    <div class="pill">A tiny win, every day</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">YOUR DAILY MOMENT OF MAGIC</div>
+    <h1>Make today<br><span class="grad">count in 60.</span></h1>
+    <p class="sub">Small challenges. Big energy. Pick one tiny action and give yourself a win today.</p>
+
+    <section class="hero">
+      <div class="eyebrow">✦ TODAY'S SPARK</div>
+      <div class="challenge-title" id="challengeTitle">The 5-Word Story</div>
+      <div class="desc" id="challengeDesc">Create a tiny story using exactly five words. Make it funny, surprising, or wonderfully weird.</div>
+      <div class="meta"><span class="tag" id="category">✍️ Creativity</span><span class="tag">⏱ 60 seconds</span><span class="tag">★ Beginner</span></div>
+      <div class="actions">
+        <button class="primary" id="startBtn">Start my 60 seconds →</button>
+        <button class="secondary" id="shareBtn">Share challenge ↗</button>
+      </div>
+    </section>
+
+    <div class="timerbox" id="timerBox">
+      <div class="eyebrow">YOUR ONE-MINUTE MISSION</div>
+      <div class="timer" id="timer">01:00</div>
+      <div class="desc" id="timerHint">Ready? Take a breath and begin.</div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="timer-actions">
+        <button class="primary" id="doneBtn">I did it! ✓</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="streak">0 🔥</b><span>DAY STREAK</span></div>
+      <div class="stat"><b id="completed">0</b><span>CHALLENGES DONE</span></div>
+      <div class="stat"><b>60s</b><span>TIME TO SPARK</span></div>
+    </div>
+
+    <div class="section-head"><h2>Choose your vibe</h2><small>Pick a mini mission</small></div>
+    <div class="grid" id="challengeGrid"></div>
+
+    <div class="actions" style="margin-top:16px">
+      <button class="secondary" id="customBtn">＋ Create my own challenge</button>
+    </div>
+    <div class="footer">SPARK is an independent mini-challenge project. Your progress is saved on this device.<br>Keep it kind. Keep it fun. Keep your spark alive. ✦</div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h3>Create a challenge ✦</h3>
+    <p>Write a tiny mission you can finish in about one minute.</p>
+    <input id="customInput" maxlength="70" placeholder="e.g. Name 5 things that make you smile">
+    <div class="actions"><button class="primary" id="saveCustom">Save challenge</button><button class="secondary" id="closeModal">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+const challenges=[
+ {title:"The 5-Word Story",desc:"Create a tiny story using exactly five words. Make it funny, surprising, or wonderfully weird.",cat:"✍️ Creativity",emoji:"✍️",name:"Creativity"},
+ {title:"Memory Flash",desc:"Look around and memorize five objects. Close your eyes and name them without looking.",cat:"🧠 Brain",emoji:"🧠",name:"Brain"},
+ {title:"World Word",desc:"Learn one useful word in a language you don't speak. Say it out loud three times.",cat:"🌍 Languages",emoji:"🌍",name:"Languages"},
+ {title:"Kindness Spark",desc:"Send someone a sincere compliment or a message to let them know you appreciate them.",cat:"💛 Kindness",emoji:"💛",name:"Kindness"},
+ {title:"Quick Focus",desc:"Take five slow breaths. Count each one and bring your attention gently back when it wanders.",cat:"🌿 Mindfulness",emoji:"🌿",name:"Mindfulness"},
+ {title:"Tiny Brain Teaser",desc:"What has keys but can't open locks? Think for a moment. Answer: a piano!",cat:"🧩 Puzzle",emoji:"🧩",name:"Puzzle"}
+];
+const $=id=>document.getElementById(id);
+let active=0, seconds=60, interval=null;
+const todayKey=new Date().toISOString().slice(0,10);
+function dailyIndex(){let n=0;for(const c of todayKey)n=(n*31+c.charCodeAt(0))>>>0;return n%challenges.length}
+function loadStats(){return JSON.parse(localStorage.getItem("sparkStats")||'{"completed":0,"streak":0,"lastDone":""}')}
+function saveStats(s){localStorage.setItem("sparkStats",JSON.stringify(s));renderStats()}
+function renderStats(){const s=loadStats();$("completed").textContent=s.completed;$("streak").textContent=s.streak+" 🔥"}
+function setChallenge(i){active=i;const c=challenges[i];$("challengeTitle").textContent=c.title;$("challengeDesc").textContent=c.desc;$("category").textContent=c.cat;$("timerBox").style.display="none";stopTimer()}
+function renderGrid(){const grid=$("challengeGrid");grid.innerHTML="";challenges.forEach((c,i)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<div class="emoji">${c.emoji}</div><b>${c.title}</b><span>${c.name} · 60 sec</span>`;b.onclick=()=>setChallenge(i);grid.appendChild(b)})}
+function stopTimer(){if(interval)clearInterval(interval);interval=null}
+function showTime(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("timer").textContent=m+":"+s;$("bar").style.width=((60-seconds)/60*100)+"%"}
+function startTimer(){stopTimer();seconds=60;$("timerBox").style.display="block";$("timerHint").textContent="Ready? Take a breath and begin.";showTime();interval=setInterval(()=>{seconds--;showTime();if(seconds<=0){stopTimer();$("timerHint").textContent="Time is up! Did you complete your mission?";}},1000);$("timerBox").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function complete(){stopTimer();const s=loadStats();if(s.lastDone!==todayKey){s.streak=s.lastDone===new Date(Date.now()-86400000).toISOString().slice(0,10)?s.streak+1:1;s.lastDone=todayKey}s.completed++;saveStats(s);$("timerHint").textContent="You did it! Your spark is getting stronger. ✦";$("timer").textContent="✓";$("bar").style.width="100%"}
+$("startBtn").onclick=startTimer;$("doneBtn").onclick=complete;$("resetBtn").onclick=()=>{stopTimer();seconds=60;showTime();$("timerHint").textContent="Ready? Take a breath and begin."};
+$("shareBtn").onclick=async()=>{const c=challenges[active],txt=`My SPARK challenge: ${c.title}\n${c.desc}\nCan you do it in 60 seconds? ✦`;if(navigator.share){try{await navigator.share({title:"SPARK Challenge",text:txt})}catch(e){}}else{try{await navigator.clipboard.writeText(txt);$("shareBtn").textContent="Copied! ✓"}catch(e){$("shareBtn").textContent="Select and copy the challenge"}}};
+$("customBtn").onclick=()=>$("modal").classList.add("show");$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("saveCustom").onclick=()=>{const v=$("customInput").value.trim();if(!v)return;challenges.push({title:v,desc:"Your personal one-minute mission. Give it a try!",cat:"✨ Your challenge",emoji:"✨",name:"Custom"});renderGrid();setChallenge(challenges.length-1);$("customInput").value="";$("modal").classList.remove("show")};
+let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else alert("Open your browser menu and choose 'Add to Home screen'.")};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderGrid();renderStats();setChallenge(dailyIndex());
+</script>
+</body>
+</html>
