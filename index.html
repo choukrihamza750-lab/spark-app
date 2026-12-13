@@ -104,8 +104,8 @@ function dailyIndex(){let n=0;for(const c of todayKey)n=(n*31+c.charCodeAt(0))>>
 function loadStats(){return JSON.parse(localStorage.getItem("sparkStats")||'{"completed":0,"streak":0,"lastDone":""}')}
 function saveStats(s){localStorage.setItem("sparkStats",JSON.stringify(s));renderStats()}
 function renderStats(){const s=loadStats();$("completed").textContent=s.completed;$("streak").textContent=s.streak+" 🔥"}
-function setChallenge(i){active=i;const c=challenges[i];$("challengeTitle").textContent=c.title;$('challengeDesc').innerHTML=c.ans?c.desc+"<br><button onclick='this.nextSibling.hidden=false;this.hidden=true'>👁️ Show Answer</button><b hidden> "+c.ans+"</b>":c.desc;
-$("category").textContent=c.cat;$("timerBox").style.display="none";stopTimer()}
+function setChallenge(i){active=i;const c=challenges[i];$("challengeTitle").textContent=c.title;$("challengeDesc").innerHTML=c.ans?c.desc+"<br><button onclick='this.nextSibling.hidden=false;this.hidden=true'>👁️ Show Answer</button><b hidden> "+c.ans+"</b>":c.desc;$("category").textContent=c.cat;$("timerBox").style.display="none";stopTimer()}
+
 function renderGrid(){const grid=$("challengeGrid");grid.innerHTML="";challenges.forEach((c,i)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<div class="emoji">${c.emoji}</div><b>${c.title}</b><span>${c.name} · 60 sec</span>`;b.onclick=()=>setChallenge(i);grid.appendChild(b)})}
 function stopTimer(){if(interval)clearInterval(interval);interval=null}
 function showTime(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("timer").textContent=m+":"+s;$("bar").style.width=((60-seconds)/60*100)+"%"}
