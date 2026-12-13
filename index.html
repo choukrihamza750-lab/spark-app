@@ -92,8 +92,8 @@ const challenges=[
  {title:"World Word",desc:"Learn one useful word in a language you don't speak. Say it out loud three times.",cat:"🌍 Languages",emoji:"🌍",name:"Languages"},
  {title:"Kindness Spark",desc:"Send someone a sincere compliment or a message to let them know you appreciate them.",cat:"💛 Kindness",emoji:"💛",name:"Kindness"},
  {title:"Quick Focus",desc:"Take five slow breaths. Count each one and bring your attention gently back when it wanders.",cat:"🌿 Mindfulness",emoji:"🌿",name:"Mindfulness"},
- {title:"Tiny Brain Teaser",desc:"What has keys but can't open locks? Think for a moment. Answer: a piano!",cat:"🧩 Puzzle",emoji:"🧩",name:"Puzzle"}
-];
+ {title:"Tiny Brain Teaser",desc:"What has keys but can't open locks? Think for a moment. <br><button onclick=\"this.nextElementSibling.style.display='inline-block';this.style.display='none'\" style='margin-top:8px;background:#ffffff18;color:#fff;border:1px solid #ffffff30;padding:5px 12px;border-radius:15px;font-size:12px'>👁️ Show Answer</button><span style='display:none;margin-top:8px;color:#ffc96b;font-weight:bold'>Answer: a piano! 🎹</span>",cat:"🧩 Puzzle",emoji:"🧩",name:"Puzzle"}
+
 const $=id=>document.getElementById(id);
 let active=0, seconds=60, interval=null;
 const todayKey=new Date().toISOString().slice(0,10);
@@ -101,7 +101,7 @@ function dailyIndex(){let n=0;for(const c of todayKey)n=(n*31+c.charCodeAt(0))>>
 function loadStats(){return JSON.parse(localStorage.getItem("sparkStats")||'{"completed":0,"streak":0,"lastDone":""}')}
 function saveStats(s){localStorage.setItem("sparkStats",JSON.stringify(s));renderStats()}
 function renderStats(){const s=loadStats();$("completed").textContent=s.completed;$("streak").textContent=s.streak+" 🔥"}
-function setChallenge(i){active=i;const c=challenges[i];$("challengeTitle").textContent=c.title;$("challengeDesc").textContent=c.desc;$("category").textContent=c.cat;$("timerBox").style.display="none";stopTimer()}
+function setChallenge(i){active=i;const c=challenges[i];$("challengeTitle").textContent=c.title;$("challengeDesc").innerHTML=c.desc;$("category").textContent=c.cat;$("timerBox").style.display="none";stopTimer()}
 function renderGrid(){const grid=$("challengeGrid");grid.innerHTML="";challenges.forEach((c,i)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<div class="emoji">${c.emoji}</div><b>${c.title}</b><span>${c.name} · 60 sec</span>`;b.onclick=()=>setChallenge(i);grid.appendChild(b)})}
 function stopTimer(){if(interval)clearInterval(interval);interval=null}
 function showTime(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("timer").textContent=m+":"+s;$("bar").style.width=((60-seconds)/60*100)+"%"}
